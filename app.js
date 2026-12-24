@@ -177,6 +177,10 @@ const CHAPTERS = [
         text: "Belanda ingin kembali berkuasa. Rakyat Indonesia harus berjuang lagi. Pada <b>10 November 1945</b>, terjadi <b>Pertempuran Surabaya</b>. Semangat rakyat dibakar oleh pidato <b>Bung Tomo</b> lewat radio. Tanggal itu diperingati sebagai <b>Hari Pahlawan</b>.<br><br>Perjuangan juga ditempuh lewat jalur diplomasi. Ada <b>Perjanjian Linggarjati</b> (1946), <b>Perjanjian Renville</b> (1948), dan <b>Perjanjian Roem-Royen</b> (1949). Pada <b>1 Maret 1949</b>, TNI melancarkan <b>Serangan Umum</b> di Yogyakarta untuk menunjukkan kekuatan Indonesia."
       },
       {
+        heading: "Pembantaian Westerling",
+        text: "Pada <b>Desember 1946 sampai Februari 1947</b>, terjadi tragedi berdarah di Sulawesi Selatan. Pasukan khusus KNIL, <span class=\"term\">Depot Speciale Troepen</span>, dipimpin Kapten <b>Raymond Westerling</b> melancarkan operasi untuk menghancurkan perlawanan rakyat.<br><br>Operasi itu berubah menjadi pembantaian. Banyak pejuang dan warga sipil ditembak atau dibunuh tanpa pengadilan di desa-desa sekitar Makassar, Jeneponto, dan daerah lain. Korban diperkirakan antara <b>3.000 sampai 40.000</b> orang. Hingga kini, keluarga korban masih menunggu keadilan."
+      },
+      {
         heading: "Kedaulatan dan NKRI",
         text: "Pada tahun 1949, digelar <b>Konferensi Meja Bundar</b> (KMB) di Den Haag, Belanda. Hasilnya, Belanda mengakui kedaulatan Indonesia pada <b>27 Desember 1949</b>.<br><br>Saat itu, bentuk negara adalah <b>RIS</b> (Republik Indonesia Serikat). Pada <b>17 Agustus 1950</b>, Indonesia kembali menjadi <b>NKRI</b> (Negara Kesatuan Republik Indonesia). Pada tahun <b>1955</b>, Indonesia menggelar pemilihan umum pertama. Pemilu itu diikuti banyak partai dan berlangsung damai."
       },
