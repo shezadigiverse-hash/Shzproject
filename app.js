@@ -208,6 +208,10 @@ const CHAPTERS = [
         text: "Pada malam 30 September 1965, terjadi peristiwa yang dikenal sebagai <b>G30S</b>. Sejumlah perwira tinggi TNI Angkatan Darat diculik dan dibunuh. Kondisi negara menjadi kacau dan penuh ketegangan.<br><br>Setelah itu, terjadi penangkapan dan pembunuhan massal di berbagai daerah, terutama di Jawa, Bali, dan Sumatera, sepanjang <b>1965–1966</b>. Banyak orang ditahan tanpa pengadilan. Jumlah korban diperkirakan ratusan ribu orang, meskipun angka pastinya masih diperdebatkan. Banyak keluarga tidak pernah tahu di mana kerabat mereka dimakamkan."
       },
       {
+        heading: "Penembakan Misterius (Petrus)",
+        text: "Pada tahun <b>1983 sampai 1985</b>, terjadi gelombang <span class=\"term\">petrus</span>, yaitu penembakan misterius. Banyak orang yang dicap penjahat ditemukan tewas di sungai, jalan, atau tempat sepi. Mereka dibunuh tanpa pengadilan.<br><br>Jumlah korban diperkirakan ratusan hingga ribuan orang. Korban tidak selalu penjahat. Ada juga orang miskin, gelandangan, dan orang yang dituduh tanpa bukti. Pelaku penembakan tidak pernah diadili secara terbuka, dan keluarga korban masih memperjuangkan keadilan sampai sekarang."
+      },
+      {
         heading: "Kerusuhan Mei 1998",
         text: "Pada awal 1998, krisis ekonomi membuat harga naik dan rakyat makin sulit hidup. Mahasiswa turun ke jalan menuntut Reformasi. Pada <b>12 Mei 1998</b>, empat mahasiswa Universitas Trisakti meninggal dalam aksi: Elang Mulia Lesmana, Heri Hertanto, Hafidin Royan, dan Hendriawan Sie.<br><br>Pada <b>13–15 Mei 1998</b>, kerusuhan besar terjadi di Jakarta dan beberapa kota. Toko-toko dijarah dan dibakar. Rakyat Tionghoa menjadi sasaran dalam banyak serangan. Korban jiwa jatuh, dan banyak perempuan mengalami kekerasan. Korban dan keluarga masih memperjuangkan keadilan sampai sekarang."
       },
