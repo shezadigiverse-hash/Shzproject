@@ -229,6 +229,33 @@ const CHAPTERS = [
     }
   },
   {
+    title: "Konflik dan Luka Daerah",
+    subtitle: "Pertikaian yang Membelah Bangsa",
+    emoji: "🤝",
+    badge: { icon: "🤝", name: "Pembawa Damai" },
+    pages: [
+      {
+        heading: "Madiun 1948 dan DI/TII",
+        text: "Pada <b>September 1948</b>, terjadi <b>Peristiwa Madiun</b>. Partai Komunis Indonesia (PKI) dan pendukungnya bentrok dengan pemerintah. Kota Madiun dikuasai pemberontak selama beberapa hari. Pemerintah lalu mengirim tentara untuk merebutnya kembali.<br><br>Konflik ini menewaskan ribuan orang, dan banyak yang ditangkap tanpa pengadilan. Setelah itu muncul gerakan <b>DI/TII</b>. <b>Sekarmadji Maridjan Kartosuwirjo</b> memproklamasikan Negara Islam Indonesia pada 1949 di Jawa Barat. Perlawanan DI/TII juga terjadi di Aceh, Sulawesi Selatan, dan Kalimantan Selatan. Kartosuwirjo tertangkap dan dihukum pada 1962."
+      },
+      {
+        heading: "Ambon, Poso, dan Sampit",
+        text: "Pada tahun <b>1999</b>, konflik antarkelompok pecah di <b>Ambon</b> dan Maluku Utara. Pertikaian kecil berubah menjadi perang agama yang panjang. Ribuan orang tewas dan ratusan ribu orang mengungsi dari rumahnya. Perjanjian <b>Malino II</b> pada 2002 membantu meredakan konflik.<br><br>Konflik serupa terjadi di <b>Poso</b>, Sulawesi Tengah, sejak 1998. Perjanjian <b>Malino I</b> pada 2001 menandai upaya perdamaian. Pada <b>Februari 2001</b>, kerusuhan antara warga Dayak dan Madura terjadi di <b>Sampit</b>, Kalimantan Tengah. Ratusan orang tewas, dan ribuan warga Madura harus mengungsi."
+      },
+      {
+        heading: "Aceh, Papua, dan Perdamaian",
+        text: "Gerakan Aceh Merdeka (GAM) memproklamasikan kemerdekaan Aceh pada <b>1976</b>. Konflik bersenjata berlangsung bertahun-tahun, terutama pada masa <b>Daerah Operasi Militer</b> (1989–1998). Banyak warga sipil menjadi korban. Setelah gempa dan tsunami 2004, kedua pihak berunding. Pada <b>15 Agustus 2005</b>, Indonesia dan GAM menandatangani <b>Perjanjian Helsinki</b>. GAM membubarkan sayap militernya, dan mantan anggotanya ikut serta dalam pemerintahan Aceh.<br><br>Di <b>Papua</b>, konflik bersenjata terjadi sejak tahun 1960-an. Banyak warga sipil menjadi korban, dan pembangunan terhambat. Berbagai pihak terus mendorong dialog agar rakyat Papua hidup aman dan sejahtera."
+      }
+    ],
+    fact: "Perjanjian Malino I (2001) meredakan konflik Poso. Perjanjian Malino II (2002) meredakan konflik Ambon. Perjanjian Helsinki (2005) mengakhiri konflik Aceh.",
+    quiz: {
+      question: "Perjanjian damai yang mengakhiri konflik Aceh pada tahun 2005 ditandatangani di kota ...",
+      options: ["Helsinki", "Malino", "Paris", "Jenewa"],
+      answer: 0,
+      explain: "Perjanjian perdamaian Aceh ditandatangani di Helsinki, Finlandia, pada 15 Agustus 2005. Perjanjian Malino I (2001) dan Malino II (2002) meredakan konflik di Poso dan Ambon."
+    }
+  },
+  {
     title: "Reformasi dan Indonesia Kini",
     subtitle: "Orde Baru sampai Era Modern",
     emoji: "🌏",
@@ -518,9 +545,9 @@ function completeChapter() {
 
 /* ---------- akhir ---------- */
 function getRank(score) {
-  if (score >= 80) return { title: "Profesor Sejarah Nusantara", icon: "🏆", text: "Luar biasa! Jawabanmu hampir sempurna. Kamu pantas menjadi penjaga cerita bangsa." };
-  if (score >= 60) return { title: "Ahli Sejarah Nusantara", icon: "🥇", text: "Hebat! Kamu memahami banyak peristiwa penting dalam sejarah Indonesia." };
-  if (score >= 40) return { title: "Penjelajah Sejarah", icon: "🥈", text: "Bagus! Kamu sudah menempuh perjalanan panjang. Baca lagi untuk memperdalam cerita." };
+  if (score >= 90) return { title: "Profesor Sejarah Nusantara", icon: "🏆", text: "Luar biasa! Jawabanmu hampir sempurna. Kamu pantas menjadi penjaga cerita bangsa." };
+  if (score >= 70) return { title: "Ahli Sejarah Nusantara", icon: "🥇", text: "Hebat! Kamu memahami banyak peristiwa penting dalam sejarah Indonesia." };
+  if (score >= 50) return { title: "Penjelajah Sejarah", icon: "🥈", text: "Bagus! Kamu sudah menempuh perjalanan panjang. Baca lagi untuk memperdalam cerita." };
   return { title: "Sejarawan Muda", icon: "🥉", text: "Kamu sudah menyelesaikan buku ini. Baca lagi dan coba jawab kuis tanpa salah!" };
 }
 
