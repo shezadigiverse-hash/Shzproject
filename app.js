@@ -194,6 +194,33 @@ const CHAPTERS = [
     }
   },
   {
+    title: "Tragedi dan Duka Bangsa",
+    subtitle: "Peristiwa Kelam dalam Sejarah",
+    emoji: "🕯️",
+    badge: { icon: "🕯️", name: "Penjaga Ingatan" },
+    pages: [
+      {
+        heading: "Peristiwa 1965",
+        text: "Pada malam 30 September 1965, terjadi peristiwa yang dikenal sebagai <b>G30S</b>. Sejumlah perwira tinggi TNI Angkatan Darat diculik dan dibunuh. Kondisi negara menjadi kacau dan penuh ketegangan.<br><br>Setelah itu, terjadi penangkapan dan pembunuhan massal di berbagai daerah, terutama di Jawa, Bali, dan Sumatera, sepanjang <b>1965–1966</b>. Banyak orang ditahan tanpa pengadilan. Jumlah korban diperkirakan ratusan ribu orang, meskipun angka pastinya masih diperdebatkan. Banyak keluarga tidak pernah tahu di mana kerabat mereka dimakamkan."
+      },
+      {
+        heading: "Kerusuhan Mei 1998",
+        text: "Pada awal 1998, krisis ekonomi membuat harga naik dan rakyat makin sulit hidup. Mahasiswa turun ke jalan menuntut Reformasi. Pada <b>12 Mei 1998</b>, empat mahasiswa Universitas Trisakti meninggal dalam aksi: Elang Mulia Lesmana, Heri Hertanto, Hafidin Royan, dan Hendriawan Sie.<br><br>Pada <b>13–15 Mei 1998</b>, kerusuhan besar terjadi di Jakarta dan beberapa kota. Toko-toko dijarah dan dibakar. Rakyat Tionghoa menjadi sasaran dalam banyak serangan. Korban jiwa jatuh, dan banyak perempuan mengalami kekerasan. Korban dan keluarga masih memperjuangkan keadilan sampai sekarang."
+      },
+      {
+        heading: "Bencana dan Serangan",
+        text: "Indonesia juga sering ditimpa bencana. Pada <b>12 Oktober 2002</b>, bom meledak di Bali dan menewaskan 202 orang. Pada <b>26 Desember 2004</b>, gempa besar di lepas pantai Aceh memicu <span class=\"term\">tsunami</span>. Gelombang itu menghancurkan kota-kota di Aceh dan menewaskan lebih dari 200 ribu orang. Pada <b>27 Mei 2006</b>, gempa mengguncang Yogyakarta dan sekitarnya.<br><br>Di beberapa daerah, konflik antarkelompok juga menimbulkan korban, misalnya di Ambon, Poso, dan Sampit. Bangsa Indonesia belajar bahwa perpecahan selalu membawa luka. Karena itu, perdamaian dan keadilan harus terus dijaga."
+      }
+    ],
+    fact: "Pada 2022, pemerintah membentuk tim penyelesaian non-yudisial untuk 12 peristiwa pelanggaran HAM berat. Peristiwa 1965–1966 dan kerusuhan Mei 1998 termasuk di dalamnya.",
+    quiz: {
+      question: "Tsunami besar yang melanda Aceh terjadi pada tanggal ...",
+      options: ["26 Desember 2004", "12 Oktober 2002", "27 Mei 2006", "13 Mei 1998"],
+      answer: 0,
+      explain: "Tsunami Aceh terjadi pada 26 Desember 2004 setelah gempa di lepas pantai. Bom Bali terjadi pada 12 Oktober 2002, gempa Yogyakarta pada 27 Mei 2006, dan kerusuhan Mei 1998 dimulai pada 13 Mei 1998."
+    }
+  },
+  {
     title: "Reformasi dan Indonesia Kini",
     subtitle: "Orde Baru sampai Era Modern",
     emoji: "🌏",
@@ -483,9 +510,9 @@ function completeChapter() {
 
 /* ---------- akhir ---------- */
 function getRank(score) {
-  if (score >= 70) return { title: "Profesor Sejarah Nusantara", icon: "🏆", text: "Luar biasa! Jawabanmu hampir sempurna. Kamu pantas menjadi penjaga cerita bangsa." };
-  if (score >= 50) return { title: "Ahli Sejarah Nusantara", icon: "🥇", text: "Hebat! Kamu memahami banyak peristiwa penting dalam sejarah Indonesia." };
-  if (score >= 30) return { title: "Penjelajah Sejarah", icon: "🥈", text: "Bagus! Kamu sudah menempuh perjalanan panjang. Baca lagi untuk memperdalam cerita." };
+  if (score >= 80) return { title: "Profesor Sejarah Nusantara", icon: "🏆", text: "Luar biasa! Jawabanmu hampir sempurna. Kamu pantas menjadi penjaga cerita bangsa." };
+  if (score >= 60) return { title: "Ahli Sejarah Nusantara", icon: "🥇", text: "Hebat! Kamu memahami banyak peristiwa penting dalam sejarah Indonesia." };
+  if (score >= 40) return { title: "Penjelajah Sejarah", icon: "🥈", text: "Bagus! Kamu sudah menempuh perjalanan panjang. Baca lagi untuk memperdalam cerita." };
   return { title: "Sejarawan Muda", icon: "🥉", text: "Kamu sudah menyelesaikan buku ini. Baca lagi dan coba jawab kuis tanpa salah!" };
 }
 
