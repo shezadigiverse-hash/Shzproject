@@ -294,12 +294,19 @@ const state = {
   quizLocked: false,
   answeredCorrect: false,
   badges: CHAPTERS.map(() => false),
-  lastEarned: -1
+  lastEarned: -1,
+  inGame: false,
+  menuFromGame: false
 };
 
 /* ---------- elemen ---------- */
 const els = {
   cover: document.getElementById("cover"),
+  menu: document.getElementById("menu"),
+  menuList: document.getElementById("menu-list"),
+  menuBack: document.getElementById("btn-menu-back"),
+  btnMenu: document.getElementById("btn-menu"),
+  btnOpenMenu: document.getElementById("btn-open-menu"),
   game: document.getElementById("game"),
   ending: document.getElementById("ending"),
   book: document.getElementById("book"),
@@ -325,9 +332,59 @@ function totalSteps() {
 
 function showScreen(name) {
   els.cover.classList.toggle("hidden", name !== "cover");
+  els.menu.classList.toggle("hidden", name !== "menu");
   els.game.classList.toggle("hidden", name !== "game");
   els.ending.classList.toggle("hidden", name !== "ending");
   window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+/* ---------- pilih pelajaran ---------- */
+function renderMenu() {
+  els.menuList.innerHTML = CHAPTERS.map((c, i) => {
+    const earned = state.badges[i];
+    const cls = ["menu-item"];
+    if (earned) cls.push("done");
+    return `
+      <button class="${cls.join(" ")}" type="button" data-chapter="${i}">
+        <span class="menu-icon" aria-hidden="true">${c.emoji}</span>
+        <span class="menu-text">
+          <span class="menu-item-label">Bab ${i + 1}${earned ? " • Selesai" : ""}</span>
+          <span class="menu-item-title">${escapeHtml(c.title)}</span>
+          <span class="menu-item-sub">${escapeHtml(c.subtitle)}</span>
+        </span>
+        <span class="menu-status" aria-hidden="true">${earned ? "\u2705" : "\u25B6\uFE0F"}</span>
+      </button>`;
+  }).join("");
+
+  els.menuList.querySelectorAll(".menu-item").forEach((btn) => {
+    btn.addEventListener("click", () => startChapter(Number(btn.dataset.chapter)));
+  });
+}
+
+function openMenu(fromGame) {
+  state.menuFromGame = Boolean(fromGame);
+  renderMenu();
+  showScreen("menu");
+}
+
+function closeMenu() {
+  if (state.menuFromGame && state.inGame) {
+    showScreen("game");
+    renderBook();
+  } else {
+    showScreen("cover");
+  }
+}
+
+function startChapter(idx) {
+  state.inGame = true;
+  state.chapter = idx;
+  state.page = 0;
+  state.firstTry = true;
+  state.quizLocked = false;
+  state.answeredCorrect = false;
+  showScreen("game");
+  renderBook();
 }
 
 /* ---------- render ---------- */
@@ -400,14 +457,23 @@ function renderQuizPage() {
   const quiz = ch.quiz;
   const steps = totalSteps();
   const letters = ["A", "B", "C", "D"];
-  const earnedPoints = state.firstTry ? 10 : 5;
+  const locked = state.answeredCorrect;
 
   const options = quiz.options.map((opt, i) => {
-    return `<button class="option" type="button" data-index="${i}">
+    const cls = ["option"];
+    if (locked) cls.push(i === quiz.answer ? "correct" : "dimmed");
+    return `<button class="${cls.join(" ")}" type="button" data-index="${i}"${locked ? " disabled" : ""}>
       <span class="letter">${letters[i]}</span>
       <span class="option-text">${escapeHtml(opt)}</span>
     </button>`;
   }).join("");
+
+  const feedback = locked
+    ? `<div class="feedback ok" id="feedback" aria-live="polite">Sudah dijawab dengan benar ⭐</div>`
+    : `<div class="feedback" id="feedback" aria-live="polite"></div>`;
+  const explain = locked
+    ? `<p class="explain"><b>Penjelasan:</b> ${escapeHtml(quiz.explain)}</p>`
+    : "";
 
   return `
     <section class="right-page">
@@ -415,8 +481,8 @@ function renderQuizPage() {
         <span class="quiz-tag">🧠 Kuis Bab ${state.chapter + 1}</span>
         <h3 class="quiz-question">${escapeHtml(quiz.question)}</h3>
         <div class="options" id="options">${options}</div>
-        <div class="feedback" id="feedback" aria-live="polite"></div>
-        <div id="quiz-explain"></div>
+        ${feedback}
+        <div id="quiz-explain">${explain}</div>
         <div class="page-actions" id="quiz-actions">
           <span class="page-number">${steps} / ${steps}</span>
         </div>
@@ -425,13 +491,44 @@ function renderQuizPage() {
   `;
 }
 
+function addContinueButton() {
+  const actions = document.getElementById("quiz-actions");
+  if (!actions || document.getElementById("btn-continue")) return;
+
+  const isLastChapter = state.chapter === CHAPTERS.length - 1;
+  const othersDone = state.badges.every((b, i) => i === state.chapter || b);
+
+  const cont = document.createElement("button");
+  cont.type = "button";
+  cont.className = "btn btn-primary";
+  cont.id = "btn-continue";
+  cont.textContent = (isLastChapter && othersDone)
+    ? "Selesaikan Buku 🏆"
+    : isLastChapter
+      ? "Kembali ke Daftar Pelajaran 📚"
+      : "Lanjut ke Bab Berikutnya →";
+  cont.addEventListener("click", completeChapter);
+  actions.insertBefore(cont, actions.firstChild);
+
+  const pick = document.createElement("button");
+  pick.type = "button";
+  pick.className = "btn btn-ghost btn-pick";
+  pick.id = "btn-pick-menu";
+  pick.textContent = "📚 Pilih Pelajaran";
+  pick.addEventListener("click", () => openMenu(true));
+  actions.insertBefore(pick, cont);
+
+  cont.focus({ preventScroll: true });
+}
+
 function renderBook() {
   const ch = CHAPTERS[state.chapter];
   const isQuiz = state.page >= ch.pages.length;
   els.book.innerHTML = renderLeftPage() + (isQuiz ? renderQuizPage() : renderStoryPage());
 
   if (isQuiz) {
-    bindQuizEvents();
+    if (state.answeredCorrect) addContinueButton();
+    else bindQuizEvents();
   } else {
     const btn = document.getElementById("btn-next");
     btn.addEventListener("click", nextPage);
@@ -444,7 +541,9 @@ function renderBook() {
 function updateHud() {
   const ch = CHAPTERS[state.chapter];
   const steps = totalSteps();
-  const done = state.chapter + Math.min(state.page, steps) / steps;
+  const earned = state.badges.filter(Boolean).length;
+  const partial = state.badges[state.chapter] ? 0 : Math.min(state.page, steps) / steps;
+  const done = earned + partial;
   const pct = Math.min(100, (done / CHAPTERS.length) * 100);
   els.progressFill.style.width = pct.toFixed(1) + "%";
   els.progressLabel.textContent = `Bab ${state.chapter + 1} dari ${CHAPTERS.length}`;
@@ -498,16 +597,7 @@ function handleAnswer(btn) {
     document.getElementById("quiz-explain").innerHTML =
       `<p class="explain"><b>Penjelasan:</b> ${escapeHtml(quiz.explain)}</p>`;
 
-    const actions = document.getElementById("quiz-actions");
-    const isLastChapter = state.chapter === CHAPTERS.length - 1;
-    const cont = document.createElement("button");
-    cont.type = "button";
-    cont.className = "btn btn-primary";
-    cont.id = "btn-continue";
-    cont.textContent = isLastChapter ? "Selesaikan Buku 🏆" : "Lanjut ke Bab Berikutnya →";
-    cont.addEventListener("click", completeChapter);
-    actions.insertBefore(cont, actions.firstChild);
-    cont.focus({ preventScroll: true });
+    addContinueButton();
     updateHud();
   } else {
     state.firstTry = false;
@@ -530,8 +620,13 @@ function completeChapter() {
   state.badges[idx] = true;
   state.lastEarned = idx;
 
-  if (idx === CHAPTERS.length - 1) {
+  if (state.badges.every(Boolean)) {
     showEnding();
+    return;
+  }
+
+  if (idx === CHAPTERS.length - 1) {
+    openMenu(true);
     return;
   }
 
@@ -591,11 +686,15 @@ function restart() {
 
 /* ---------- mulai ---------- */
 function startGame() {
+  state.inGame = true;
   showScreen("game");
   renderBook();
 }
 
 els.cover.querySelector("#btn-start").addEventListener("click", startGame);
+els.btnMenu.addEventListener("click", () => openMenu(false));
+els.btnOpenMenu.addEventListener("click", () => openMenu(true));
+els.menuBack.addEventListener("click", closeMenu);
 
 /* Keyboard: Enter atau panah kanan untuk lanjut */
 document.addEventListener("keydown", (e) => {
@@ -607,6 +706,9 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if (els.ending.classList.contains("hidden") === false) {
+    return;
+  }
+  if (els.menu.classList.contains("hidden") === false) {
     return;
   }
   if (e.key === "ArrowRight" || e.key === "Enter") {

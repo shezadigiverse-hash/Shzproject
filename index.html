@@ -21,10 +21,26 @@
         masa praaksara dan berakhir di Indonesia hari ini.
       </p>
       <p class="cover-stats">10 Bab &nbsp;•&nbsp; 32 Halaman &nbsp;•&nbsp; 10 Kuis &nbsp;•&nbsp; 10 Lencana</p>
-      <button id="btn-start" class="btn btn-primary">📖 Buka Buku</button>
+      <div class="cover-actions">
+        <button id="btn-start" class="btn btn-primary" type="button">📖 Buka Buku</button>
+        <button id="btn-menu" class="btn btn-ghost" type="button">📚 Pilih Pelajaran</button>
+      </div>
       <p class="cover-tip">Petunjuk: gunakan tombol <b>Lanjut</b> atau tekan <b>Enter</b> / <b>→</b> untuk membalik halaman.</p>
     </div>
     <p class="cover-credit">Ilustrasi: lukisan digital untuk buku game ini</p>
+  </section>
+
+  <!-- ===== PILIH PELAJARAN ===== -->
+  <section id="menu" class="screen menu hidden">
+    <div class="menu-card">
+      <p class="menu-kicker">Daftar Pelajaran</p>
+      <h2 class="menu-title">Pilih Pelajaran</h2>
+      <p class="menu-desc">Setiap bab punya satu pelajaran. Pilih bab yang mau kamu baca.</p>
+      <div id="menu-list" class="menu-list"></div>
+      <div class="menu-actions">
+        <button id="btn-menu-back" class="btn btn-ghost" type="button">← Kembali</button>
+      </div>
+    </div>
   </section>
 
   <!-- ===== GAME ===== -->
@@ -40,6 +56,7 @@
         <span id="progress-label" class="progress-label">Bab 1 dari 10</span>
       </div>
       <div class="topbar-stats">
+        <button id="btn-open-menu" class="btn-pelajaran" type="button">📚 Pilih Pelajaran</button>
         <span id="star-count" class="stat-pill" title="Poin">⭐ 0</span>
         <span id="medal-count" class="stat-pill" title="Lencana">🏅 0/10</span>
       </div>
